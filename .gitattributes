@@ -4,3 +4,7 @@
 *.zck -text
 *.bz2 -text
 site/apt/**/Packages whitespace=-blank-at-eof
+*.sig binary
+*.db binary
+*.files binary
+*.filez binary

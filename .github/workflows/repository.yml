@@ -33,6 +33,29 @@ jobs:
             echo "$digest  $dest" | sha256sum -c -
           done < packages.sha256
           test "$(wc -l < packages.sha256)" = 4
+      - name: Verify pacman packages and the Flatpak archive
+        run: |
+          set -euo pipefail
+          check() { gpgv --keyring "$RUNNER_TEMP/linux.gpg" "$1" "$2"; }
+          release=https://github.com/gary23w/agent-garrett/releases/download/v1.1.51
+          for arch in x86_64 aarch64; do
+            path="site/arch/$arch"
+            for name in agent-garrett.db agent-garrett.files; do
+              check "$path/$name.sig" "$path/$name"
+            done
+            pkg="agent-garrett-bin-1.1.51-1-$arch.pkg.tar.zst"
+            curl --retry 3 -fsSL --proto '=https' --proto-redir '=https' "$release/$pkg" -o "$path/$pkg"
+            check "$path/$pkg.sig" "$path/$pkg"
+            (cd "$path" && sha256sum -c "../../../arch-$arch.sha256")
+          done
+          tarball=agent-garrett-flatpak-repository-1.1.51.tar
+          repo=https://github.com/gary23w/agent-garrett-linux/releases/download/v1.1.51
+          for src in "$tarball" "$tarball.asc"; do
+            curl --retry 3 -fsSL --proto '=https' --proto-redir '=https' "$repo/$src" -o "$src"
+          done
+          echo "305d5f770c7f96466c4f0034321f1d45c15ac4a3f49a45e85447d5791959e8dd  $tarball" | sha256sum -c -
+          check "$tarball.asc" "$tarball"
+          tar --no-same-owner -xf "$tarball" -C site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
