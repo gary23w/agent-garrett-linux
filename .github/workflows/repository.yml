@@ -1,0 +1,52 @@
+name: Publish Linux repositories
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: linux-packages
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify signed indexes and original package files
+        run: |
+          set -euo pipefail
+          echo '526d046a6a3aeaa0b941f50b76fa3112274544527edeb7a701f6b1054ad435c3  site/agent-garrett-linux.asc' | sha256sum -c -
+          cmp site/agent-garrett-linux.asc site/rpm/repodata/repomd.xml.key
+          gpg --dearmor < site/agent-garrett-linux.asc > "$RUNNER_TEMP/linux.gpg"
+          gpgv --keyring "$RUNNER_TEMP/linux.gpg" site/apt/dists/stable/InRelease
+          gpgv --keyring "$RUNNER_TEMP/linux.gpg" site/rpm/repodata/repomd.xml.asc site/rpm/repodata/repomd.xml
+          mkdir -p site/apt/pool
+          release=https://github.com/gary23w/agent-garrett/releases/download/v1.1.51
+          while read -r digest file; do
+            [[ "$digest" =~ ^[a-f0-9]{64}$ && "$file" =~ ^agent-garrett[_.0-9a-z-]+\.(deb|rpm)$ ]]
+            if [[ "$file" == *.deb ]]; then dest="site/apt/pool/$file"; else dest="site/rpm/$file"; fi
+            curl --retry 3 --fail --silent --show-error --location --proto '=https' --proto-redir '=https' "$release/$file" -o "$dest"
+            echo "$digest  $dest" | sha256sum -c -
+          done < packages.sha256
+          test "$(wc -l < packages.sha256)" = 4
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: verify
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Deploy package indexes and verified binaries
+        uses: actions/deploy-pages@v4
+        id: publish

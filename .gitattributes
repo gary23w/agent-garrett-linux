@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.gz -text
+*.xz -text
+*.zck -text
+*.bz2 -text
+site/apt/**/Packages whitespace=-blank-at-eof

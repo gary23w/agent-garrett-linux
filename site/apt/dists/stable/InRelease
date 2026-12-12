@@ -1,0 +1,31 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: Agent Garrett
+Label: Agent Garrett
+Suite: stable
+Codename: stable
+Architectures: amd64 arm64
+Components: main
+Date: Sat, 12 Dec 2026 14:32:19 GMT
+SHA256:
+ 5c6693535370a1d143bb8019001cf90fc45ad477c067705c64a062c083724832 670 main/binary-amd64/Packages
+ 14e1971092e6a447eb128ddc059c19b19519638badaa9b7f7d2df63d1fc0f57c 457 main/binary-amd64/Packages.gz
+ 902c3db3474d60abcc1ef28b5f2d8f3f23bfba83e02bdca816af5582f0797af4 670 main/binary-arm64/Packages
+ e5da60a700b9c707a2fa68d662061d2803be5ed224006e9da0d228b7f557cb22 457 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEE5qIcHPDrqk417R9pErbboDCmkXcFAmsdWvoACgkQErbboDCm
+kXdriQ//RUar2+L/5lm38J8wdnTjEMsO+WqDM6E6vwYCUdgVRhZV4uK3d8kxzXI9
+7TGAZYbda9Oywuwrlg4jlFmeIWlQbEGxwhX8mXhVUne5/I2/ew3NyhyYeeA1AzMI
+1g8NgiHeGdAN0Omp8YAxZJELR2y3BNdGyc0GxGMFD7gEIpGzT0bPl2cSoGio78OD
+Uq+j16PTUMxAVJl13157h51tmvJWD2LwhN0QUOEb8ZT1MYTdZJq75X47nQNIrovz
+XwzE1pbfpkfAMwSIaM8Fa/rQ4sW/YiNzz+9RDTGz0NEnq/ExAiqKKpTVS99z9aoA
+l7I8HXwAqXQbRakivXF/cfVJmrLrcVSkscj2VzlKodxZIJ71vXja2PuR/Ro4EM/X
+kzO5A+nHNvWae0GhXu1w629CzW2VaHjkxwyHfwP+ouHWfEAujZbZ6tP+dSMMXnn/
+aTxsA+03UQ+suajvxbQ/aO4MeJwDUbh6ORdO+6KJr+nDHRHfrIylLxaxVZ+Kv0fC
++BU/9S2rw8Y04H7JC1IL2LqctXi3cwTbeFNsddSlY1uYnGs5VCiwzc0X586oVPVD
+wPbDP19w0r2h2Uen6Wdv//Q/EYhZuEyJ/FpRELTqgELFBbXlEIkraJxFAUG084pn
+JWvLcR6PcOYL/lczXP501ts1J4WqymVB3bCuvkyvL4qV9rUA7Aw=
+=WA6V
+-----END PGP SIGNATURE-----

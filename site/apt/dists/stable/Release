@@ -1,0 +1,12 @@
+Origin: Agent Garrett
+Label: Agent Garrett
+Suite: stable
+Codename: stable
+Architectures: amd64 arm64
+Components: main
+Date: Sat, 12 Dec 2026 14:32:19 GMT
+SHA256:
+ 5c6693535370a1d143bb8019001cf90fc45ad477c067705c64a062c083724832 670 main/binary-amd64/Packages
+ 14e1971092e6a447eb128ddc059c19b19519638badaa9b7f7d2df63d1fc0f57c 457 main/binary-amd64/Packages.gz
+ 902c3db3474d60abcc1ef28b5f2d8f3f23bfba83e02bdca816af5582f0797af4 670 main/binary-arm64/Packages
+ e5da60a700b9c707a2fa68d662061d2803be5ed224006e9da0d228b7f557cb22 457 main/binary-arm64/Packages.gz

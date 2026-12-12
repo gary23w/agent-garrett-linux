@@ -1,0 +1,8 @@
+[agent-garrett]
+name=Agent Garrett
+baseurl=https://gary23w.github.io/agent-garrett-linux/rpm/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://gary23w.github.io/agent-garrett-linux/agent-garrett-linux.asc
+sslverify=1
