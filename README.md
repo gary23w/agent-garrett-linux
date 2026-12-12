@@ -46,7 +46,7 @@ To find Agent Garrett in a Flatpak-enabled software center, add the [publisherâ€
 ```sh
 flatpak remote-add --user --if-not-exists agent-garrett https://gary23w.github.io/agent-garrett-linux/agent-garrett.flatpakrepo
 flatpak update --user --appstream agent-garrett
-flatpak search --user "Agent Garrett"
+flatpak search --user Garrett
 ```
 
 Open the [Agent Garrett install reference](https://gary23w.github.io/agent-garrett-linux/agent-garrett.flatpakref) with your software center. On a system with Flatpak, you can also install it from a terminal.
