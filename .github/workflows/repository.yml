@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Verify signed indexes and original package files
@@ -48,14 +48,35 @@ jobs:
             check "$path/$pkg.sig" "$path/$pkg"
             (cd "$path" && sha256sum -c "../../../arch-$arch.sha256")
           done
-          tarball=agent-garrett-flatpak-repository-1.1.51.tar
+          tarball=agent-garrett-flatpak-repository-1.1.51-2.tar
           repo=https://github.com/gary23w/agent-garrett-linux/releases/download/v1.1.51
           for src in "$tarball" "$tarball.asc"; do
             curl --retry 3 -fsSL --proto '=https' --proto-redir '=https' "$repo/$src" -o "$src"
           done
-          echo "305d5f770c7f96466c4f0034321f1d45c15ac4a3f49a45e85447d5791959e8dd  $tarball" | sha256sum -c -
+          echo "14db5700c9a99eb4f0b66321f290eda7420884ab1f42b2903c12c6a46022b2c8  $tarball" | sha256sum -c -
           check "$tarball.asc" "$tarball"
           tar --no-same-owner -xf "$tarball" -C site
+      - name: Verify the signed software center catalogs
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y flatpak ostree
+          # Use a private copy for OSTree's cache and lock files.
+          repo="$RUNNER_TEMP/verify-flatpak"
+          cp -R site/flatpak "$repo"
+          mkdir -p "$repo"/{state,tmp,extensions,refs/{remotes,mirrors}}
+          ostree --repo="$repo" fsck
+          export FLATPAK_USER_DIR="$RUNNER_TEMP/flatpak-client"
+          flatpak --user remote-add --gpg-import="$RUNNER_TEMP/linux.gpg" agent-garrett "file://$repo"
+          id=io.github.gary23w.AgentGarrett
+          for cpu in x86_64 aarch64; do
+            flatpak --user update --arch="$cpu" --appstream agent-garrett
+            flatpak --user search --arch="$cpu" --columns=application,version,remotes Garrett | \
+              awk -v id="$id" '$1 == id && $2 == "1.1.51" && $3 == "agent-garrett" { found=1 } END { exit !found }'
+            flatpak --user install -y --noninteractive --no-deps --no-related --arch="$cpu" agent-garrett "$id"
+            test "$(flatpak --user info --show-commit --arch="$cpu" "$id")" = \
+              "$(ostree --repo="$repo" rev-parse "app/$id/$cpu/stable")"
+          done
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

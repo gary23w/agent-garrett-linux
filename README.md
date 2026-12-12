@@ -41,6 +41,14 @@ sudo zypper install agent-garrett
 
 ### Flatpak
 
+To find Agent Garrett in a Flatpak-enabled software center, add the [publisher’s repository](https://gary23w.github.io/agent-garrett-linux/agent-garrett.flatpakrepo) and refresh its catalog. Search for **Agent Garrett**. This catalog is separate from Flathub. You can check it in a terminal.
+
+```sh
+flatpak remote-add --user --if-not-exists agent-garrett https://gary23w.github.io/agent-garrett-linux/agent-garrett.flatpakrepo
+flatpak update --user --appstream agent-garrett
+flatpak search --user "Agent Garrett"
+```
+
 Open the [Agent Garrett install reference](https://gary23w.github.io/agent-garrett-linux/agent-garrett.flatpakref) with your software center. On a system with Flatpak, you can also install it from a terminal.
 
 ```sh
