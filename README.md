@@ -6,7 +6,7 @@ Install [Agent Garrett](https://github.com/gary23w/agent-garrett) through the pu
 
 Pick one method. Run the commands in a fresh directory. The APT and RPM commands check the configuration file digest before enabling a repository. Adding the repository lets your system package manager find future published releases.
 
-The [Linux release key](https://gary23w.github.io/agent-garrett-linux/agent-garrett-linux.asc) has fingerprint `E6A2 1C1C F0EB AA4E 35ED 1F69 12B6 DBA0 30A6 9177`. Check that fingerprint against the [release](https://github.com/gary23w/agent-garrett/releases/tag/v1.1.52) before approving a key import. The APT source embeds this key for this repository only. RPM systems may ask to trust this key for metadata and packages separately.
+The [Linux release key](https://gary23w.github.io/agent-garrett-linux/agent-garrett-linux.asc) has fingerprint `E6A2 1C1C F0EB AA4E 35ED 1F69 12B6 DBA0 30A6 9177`. Check that fingerprint against the [release](https://github.com/gary23w/agent-garrett/releases/tag/v1.1.53) before approving a key import. The APT source embeds this key for this repository only. RPM systems may ask to trust this key for metadata and packages separately.
 
 ### Ubuntu, Mint and Debian
 
