@@ -25,7 +25,7 @@ jobs:
           gpgv --keyring "$RUNNER_TEMP/linux.gpg" site/apt/dists/stable/InRelease
           gpgv --keyring "$RUNNER_TEMP/linux.gpg" site/rpm/repodata/repomd.xml.asc site/rpm/repodata/repomd.xml
           mkdir -p site/apt/pool
-          release=https://github.com/gary23w/agent-garrett/releases/download/v1.1.54
+          release=https://github.com/gary23w/agent-garrett/releases/download/v1.1.55
           while read -r digest file; do
             [[ "$digest" =~ ^[a-f0-9]{64}$ && "$file" =~ ^agent-garrett[_.0-9a-z-]+\.(deb|rpm)$ ]]
             if [[ "$file" == *.deb ]]; then dest="site/apt/pool/$file"; else dest="site/rpm/$file"; fi
@@ -37,23 +37,23 @@ jobs:
         run: |
           set -euo pipefail
           check() { gpgv --keyring "$RUNNER_TEMP/linux.gpg" "$1" "$2"; }
-          release=https://github.com/gary23w/agent-garrett/releases/download/v1.1.54
+          release=https://github.com/gary23w/agent-garrett/releases/download/v1.1.55
           for arch in x86_64 aarch64; do
             path="site/arch/$arch"
             for name in agent-garrett.db agent-garrett.files; do
               check "$path/$name.sig" "$path/$name"
             done
-            pkg="agent-garrett-bin-1.1.54-1-$arch.pkg.tar.zst"
+            pkg="agent-garrett-bin-1.1.55-1-$arch.pkg.tar.zst"
             curl --retry 3 -fsSL --proto '=https' --proto-redir '=https' "$release/$pkg" -o "$path/$pkg"
             check "$path/$pkg.sig" "$path/$pkg"
             (cd "$path" && sha256sum -c "../../../arch-$arch.sha256")
           done
-          tarball=agent-garrett-flatpak-repository-1.1.54.tar
-          repo=https://github.com/gary23w/agent-garrett-linux/releases/download/v1.1.54
+          tarball=agent-garrett-flatpak-repository-1.1.55.tar
+          repo=https://github.com/gary23w/agent-garrett-linux/releases/download/v1.1.55
           for src in "$tarball" "$tarball.asc"; do
             curl --retry 3 -fsSL --proto '=https' --proto-redir '=https' "$repo/$src" -o "$src"
           done
-          echo "41e630a947f81b4d935d1eae7fca376e6b4c379e8397be3099c03fa7296b2a33  $tarball" | sha256sum -c -
+          echo "7f5c8e26903765f8fd3d743dc119a8d41143a136f6ace276307f1baebe8d6b8b  $tarball" | sha256sum -c -
           check "$tarball.asc" "$tarball"
           tar --no-same-owner -xf "$tarball" -C site
       - name: Verify the signed software center catalogs
@@ -72,7 +72,7 @@ jobs:
           for cpu in x86_64 aarch64; do
             flatpak --user update --arch="$cpu" --appstream agent-garrett
             flatpak --user search --arch="$cpu" --columns=application,version,remotes Garrett | \
-              awk -v id="$id" '$1 == id && $2 == "1.1.54" && $3 == "agent-garrett" { found=1 } END { exit !found }'
+              awk -v id="$id" '$1 == id && $2 == "1.1.55" && $3 == "agent-garrett" { found=1 } END { exit !found }'
             flatpak --user install -y --noninteractive --no-deps --no-related --arch="$cpu" agent-garrett "$id"
             test "$(flatpak --user info --show-commit --arch="$cpu" "$id")" = \
               "$(ostree --repo="$repo" rev-parse "app/$id/$cpu/stable")"
