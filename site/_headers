@@ -1,0 +1,19 @@
+/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Strict-Transport-Security: max-age=31536000
+/agent-garrett.flatpakref
+  Content-Type: application/vnd.flatpak.ref
+/agent-garrett.flatpakrepo
+  Content-Type: application/vnd.flatpak.repo
+/agent-garrett-linux.asc
+  Content-Type: application/pgp-keys
+/apt/*
+  Content-Type: application/octet-stream
+/rpm/*
+  Content-Type: application/octet-stream
+/arch/*
+  Content-Type: application/octet-stream
+/flatpak/*
+  Content-Type: application/octet-stream

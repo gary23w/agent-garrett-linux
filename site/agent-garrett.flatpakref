@@ -2,7 +2,7 @@
 Name=io.github.gary23w.AgentGarrett
 Branch=stable
 Title=Agent Garrett
-Url=https://gary23w.github.io/agent-garrett-linux/flatpak/
+Url=https://linux.garrettstimpson.ca/flatpak/
 SuggestRemoteName=agent-garrett
 IsRuntime=false
 RuntimeRepo=https://flathub.org/repo/flathub.flatpakrepo

@@ -4,17 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Linux repositories · Agent Garrett</title>
-  <style>body{max-width:42rem;margin:12vh auto;padding:0 1.2rem;font:1.1rem/1.6 system-ui;color:#14223c}a{color:#234dc8}code{overflow-wrap:anywhere}h1{line-height:1.2}</style>
+  <style>body{max-width:42rem;margin:7vh auto;padding:0 1.2rem;font:1.1rem/1.6 system-ui;color:#14223c}a{color:#234dc8}code{overflow-wrap:anywhere}h1{line-height:1.2}li{margin:.35rem 0}</style>
 </head>
 <body>
   <main>
     <h1>Agent Garrett for Linux</h1>
     <p>Signed APT, RPM, pacman and Flatpak repositories for x86-64 and ARM64 desktops.</p>
     <p><a href="https://github.com/gary23w/agent-garrett-linux#install">Installation instructions</a> · <a href="https://gary23w.github.io/agent-garrett/#linux">Other formats</a></p>
+    <p>Using a repository from <code>gary23w.github.io</code>? <a href="https://github.com/gary23w/agent-garrett-linux#update-an-existing-installation">Change the feed address once</a> to receive 1.1.57 and future updates. Your signing key and profile stay the same.</p>
+    <h2>Repository files</h2>
+    <ul>
+      <li><a href="agent-garrett.sources">APT source</a> for Ubuntu, Mint and Debian</li>
+      <li><a href="agent-garrett.repo">RPM repository</a> for Fedora and openSUSE</li>
+      <li><a href="https://github.com/gary23w/agent-garrett-linux#arch-linux">Arch Linux setup</a> for pacman</li>
+    </ul>
+    <h2>Flatpak</h2>
     <p><a href="agent-garrett.flatpakref">Install with Flatpak</a> · <a href="agent-garrett.flatpakrepo">Add the Flatpak repository</a></p>
     <p>To find Agent Garrett in a Flatpak-enabled software center, add the repository and refresh its catalog. Search for <strong>Agent Garrett</strong> and choose the publisher’s source.</p>
     <h2>Verify the publisher</h2>
-    <p>Check the fingerprint of the <a href="agent-garrett-linux.asc">Linux release key</a> against the <a href="https://github.com/gary23w/agent-garrett/releases/tag/v1.1.53">desktop release</a> before trusting the repository.</p>
+    <p>Check the fingerprint of the <a href="agent-garrett-linux.asc">Linux release key</a> against the <a href="https://github.com/gary23w/agent-garrett/releases/latest">desktop release</a> before trusting the repository.</p>
     <code>E6A2 1C1C F0EB AA4E 35ED 1F69 12B6 DBA0 30A6 9177</code>
   </main>
 </body>
