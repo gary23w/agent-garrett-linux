@@ -4,9 +4,9 @@ Suite: stable
 Codename: stable
 Architectures: amd64 arm64
 Components: main
-Date: Thu, 17 Dec 2026 01:14:16 GMT
+Date: Sun, 20 Dec 2026 15:26:51 GMT
 SHA256:
- db011d05e4f408b7e17a63d180288c10012f24ac1e39696a0c776e90cdfa9222 670 main/binary-amd64/Packages
- 6b46d195211f84cea0508220e2c221b502e9e9a74fb81e0ad684729037003498 457 main/binary-amd64/Packages.gz
- c36dfa3be3990ad5ebd9cfa8ec0d2769f0106599937d752fdf82cd4d982a1c65 670 main/binary-arm64/Packages
- 1d21ce02e88d41076e0399245aefb5eb5da27e864440653f37854ae6129558ef 458 main/binary-arm64/Packages.gz
+ f783d9e76888166be6fe4feb6b1f6292287c17543e3e1ea7ef1c2fc3a76a26df 670 main/binary-amd64/Packages
+ 9c0afa775b1cefc9b8279c805a3546d276bb9c1c1ce438d4dbb1cd3d7135f523 456 main/binary-amd64/Packages.gz
+ 5320f84b071919e74820d1dc4b7c807c9b26c133a13111f90a6d8530e7efa84f 670 main/binary-arm64/Packages
+ e391a97fe4dc8d19c7e98f5a1456c87c4afd9f6618b9bda31e04d5996a657d8c 456 main/binary-arm64/Packages.gz
