@@ -15,7 +15,7 @@ source = Path(sys.argv[1]).resolve(strict=True)
 site = root / "site"
 dist = site / "apt/dists/stable"
 rpm = site / "rpm"
-version = "1.1.66"
+version = "1.1.67"
 revision = "1"
 expected = dict(row.split()[::-1] for row in (root / "packages.sha256").read_text().splitlines())
 
