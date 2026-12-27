@@ -1,17 +1,17 @@
 Package: agent-garrett
-Version: 1.1.71
+Version: 1.1.72
 Section: utils
 Priority: optional
 Architecture: arm64
 Maintainer: Garrett Stimpson <info@garrettstimpson.ca>
 Homepage: https://github.com/gary23w/agent-garrett
-Installed-Size: 48723
+Installed-Size: 49937
 Depends: libc6 (>= 2.35), libgcc-s1, libx11-6, libgl1, libxcursor1, libxrandr2, libxi6, libxinerama1, xdg-utils
 Recommends: python3
 Description: AI desktop assistant with local tools, scheduled tasks and chat
  Sign in with an active Agent Garrett plan to use hosted AI.
  Your files and tools run on this computer.
-Filename: pool/agent-garrett_1.1.71_arm64.deb
-Size: 12258384
-SHA256: cbbbc145743cf6f5f6392b3fb52bffea4331af44a673bb4911620260dbbbf624
+Filename: pool/agent-garrett_1.1.72_arm64.deb
+Size: 12416696
+SHA256: 16d0dc8db7febf534693019f4bfcd4b70fb4ad1b2daa7d7df82e5fa0a1850cec
 
